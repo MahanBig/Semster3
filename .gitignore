@@ -37,7 +37,8 @@ ScaffoldingReadMe.txt
 *.snupkg
 
 # dotenv environment variables file
-.env
+# .env ligger MED VILJE i Git, så appen kan startes rett etter "git clone".
+# Den har bare standardverdier for lokal kjøring, ingen ekte hemmeligheter (se kommentaren i .env).
 
 # Others
 ~$*

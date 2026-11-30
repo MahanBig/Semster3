@@ -1,8 +1,8 @@
 # Starter hele appen: MariaDB-databasen og web-appen, hver i sin container.
 #   Terminal:       docker compose up --build   (fra mappen Semster3)
 #   Visual Studio:  velg "Docker Compose" på start-knappen
-# Hemmelige verdier leses fra en fil som heter .env i samme mappe (ligger i .gitignore).
-# Kopier .env.example til .env og fyll inn verdiene.
+# Innstillingene (admin-passord, databasepassord osv.) leses fra filen .env i samme mappe.
+# .env ligger i Git med standardverdier for lokal kjøring, så appen starter uten oppsett.
 
 services:
   mariadb:

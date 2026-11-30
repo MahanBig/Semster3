@@ -22,20 +22,55 @@ KriseKlar er en ASP.NET Core MVC-applikasjon som kjører i Docker. Hele appen kr
 ## 1. Drift
 
 ### Forutsetninger
-- Docker med Docker Compose (testet med Docker 29.4.1)
+- Docker med Docker Compose, f.eks. Docker Desktop (testet med Docker 29.6.1 og Compose v5.3.0). Docker må være startet.
 - Git
-- (Ved lokal utvikling uten Docker) .NET SDK 10 eller nyere (10.0.100+). Appen er laget for .NET 10 (LTS), men kan også bygges og kjøres med en nyere SDK/runtime, f.eks. .NET 11.
+- Ledig port 8080 (web-appen) og 3307 (databasen) på maskinen.
+- (Bare for enhetstestene eller kjøring fra Visual Studio) .NET SDK 10 eller nyere (10.0.100+). Appen er laget for .NET 10 (LTS), men kan også bygges og kjøres med en nyere SDK/runtime, f.eks. .NET 11.
 
 ### Kjøre applikasjonen
+
+Det trengs ikke noe oppsett. Filen `.env` med standardinnstillinger ligger i repoet, så det holder med:
 
 ```bash
 git clone https://github.com/MahanBig/Semster3
 cd Semster3
-cp .env.example .env         # Windows: copy .env.example .env  – bytt deretter passordet i .env
 docker compose up --build
 ```
 
-Applikasjonen er deretter tilgjengelig på `http://localhost:8080`. Logg inn som admin med `admin@heimevernet.local` og passordet fra `.env`.
+Første gang tar det noen minutter, fordi Docker laster ned MariaDB og .NET og bygger appen. Appen er klar når loggen viser `Now listening on: http://[::]:8080`. Åpne da **http://localhost:8080** og logg inn som admin:
+
+| E-post | Passord |
+|---|---|
+| `admin@heimevernet.local` | `EtSterktPassord1!` |
+
+Ved første oppstart lager appen tabellene, de åtte kategoriene, fem organisasjoner, tre eksempelressurser i Kristiansand, de tre rollene og admin-brukeren. Vil du teste som vanlig bruker, registrerer du en ny bruker på innloggingssiden (den får rollen `Privat`). Admin kan gi den rollen `Offentlig` eller `Admin` på admin-siden.
+
+Vil du kjøre appen i bakgrunnen og få terminalen tilbake, bruk `docker compose up --build -d`.
+
+Kommandoene er de samme på Windows, Mac og Linux.
+
+### Navigere i appen
+
+Alle sider unntatt innlogging og registrering krever at du er logget inn. Etter innlogging har menyen til venstre (hamburgermeny på mobil) disse valgene:
+
+| Menyvalg | Hva du gjør der |
+|---|---|
+| **Kart** (forsiden) | Ser alle ressurser på kartet og listen «Nærmest deg». +-knappen slår på «Legg til»-modus, og et klikk i kartet registrerer en ny ressurs på det stedet |
+| **Ressurser** | Søker og filtrerer (kategori, avstand, sted, tilgjengelig nå), bytter mellom rutenett og kart, åpner en ressurs og legger til, endrer eller sletter sine egne |
+| **Behov** | Ser og melder inn behov. På detaljsiden til et behov kan du tildele en av dine ressurser til det, og statusen oppdateres automatisk |
+| **Admin** (bare admin) | Gir brukere roller, sletter brukere, og endrer eller sletter alle ressurser og behov |
+| **Innstillinger** (klikk på navnet ditt) | Endrer navn, e-post, telefon og passord, laster ned dataene dine og sletter kontoen |
+
+Et typisk løp for å prøve alt: logg inn som admin → se kartet → **Ressurser** → **Ny ressurs** → lagre → endre og slett den → **Behov** → meld inn et behov og tildel en ressurs → **Admin** → gi en nyregistrert bruker rollen `Offentlig`.
+
+Den fullstendige bruksanvisningen med skjermbilder for både admin og vanlig bruker ligger i [`docs/bruksanvisning/BRUKSANVISNING.md`](docs/bruksanvisning/BRUKSANVISNING.md).
+
+**Begynne helt på nytt** (tom database med bare eksempeldataene):
+
+```bash
+docker compose down -v
+docker compose up --build
+```
 
 I Visual Studio: sett **docker-compose** som startup-prosjekt og trykk **Docker Compose** på start-knappen. Det krever komponenten **Container development tools** (Visual Studio Installer → Modify → Individual components). Loggene til containerne finnes i Docker Desktop (klikk på containeren → Logs).
 
@@ -50,19 +85,28 @@ docker compose down          # stopper containerne
 docker compose down -v       # stopper og sletter volumer (database og innloggingsnøkler)
 ```
 
+### Feilsøking ved oppstart
+
+| Problem | Løsning |
+|---|---|
+| `Cannot connect to the Docker daemon` / `error during connect` | Docker kjører ikke. Start Docker Desktop og vent til det står at Docker kjører |
+| `port is already allocated` (8080 eller 3307) | Et annet program bruker porten. Stopp det, eller endre porten til venstre for `:` i `docker-compose.yml` (f.eks. `"8081:8080"`) og åpne den nye adressen |
+| Admin-innloggingen virker ikke | Admin-brukeren lages bare første gang. Er databasen fra en eldre kjøring med et annet passord, start helt på nytt med `docker compose down -v` og `docker compose up --build` |
+| Appen stopper med en melding om gammel database | Databasen er fra en eldre versjon av tabellene. Kjør `docker compose down -v` og start på nytt |
+
 ### Konfigurasjon
 
 | Innstilling | Sted | Beskrivelse |
 |---|---|---|
-| `ASPNETCORE_ENVIRONMENT` | `.env` (valgfri), som `docker-compose.yml` sender videre | `Production` er standard. Sett `Development` lokalt for detaljerte feilsider |
+| `ASPNETCORE_ENVIRONMENT` | `.env`, som `docker-compose.yml` sender videre | `Production` er standard. Sett `Development` lokalt for detaljerte feilsider |
 | `ConnectionStrings__heimevernetdb` | `docker-compose.yml` / `launchSettings.json` | Tilkobling til MariaDB: `Server=mariadb` inne i Docker, `localhost:3307` når web-appen kjører i Visual Studio |
 | `DataProtection__KeysPath` | `docker-compose.yml` | Mappe for innloggingsnøklene (volumet `dataprotection-keys`), så brukere forblir innlogget etter omstart |
-| `ADMIN_PASSWORD` | `.env` | Passord til første admin-bruker. Ligger aldri i Git |
-| `ADMIN_EMAIL` | `.env` (valgfri) | E-post til første admin-bruker, standard `admin@heimevernet.local` |
-| `Beredskap__Varsel__Tittel` og `Beredskap__Varsel__Tekst` | `.env` (`VARSEL_TITTEL`, `VARSEL_TEKST`), som `docker-compose.yml` sender videre (valgfri) | Krisevarsel øverst på alle sider. Vises bare når tittelen har en verdi, og i dag bare for admin. Står tomt som standard |
-| `MARIADB_ROOT_PASSWORD` | `.env` (valgfri) | Root-passord til MariaDB, standard `heimevernet-dev` (bare lokal utvikling) |
+| `ADMIN_PASSWORD` | `.env` | Passord til første admin-bruker, standard `EtSterktPassord1!` |
+| `ADMIN_EMAIL` | `.env` | E-post til første admin-bruker, standard `admin@heimevernet.local` |
+| `Beredskap__Varsel__Tittel` og `Beredskap__Varsel__Tekst` | `.env` (`VARSEL_TITTEL`, `VARSEL_TEKST`), som `docker-compose.yml` sender videre | Krisevarsel øverst på alle sider. Vises bare når tittelen har en verdi, og i dag bare for admin. Står tomt som standard |
+| `MARIADB_ROOT_PASSWORD` | `.env` | Root-passord til MariaDB, standard `heimevernet-dev` (bare lokal utvikling) |
 
-`.env.example` viser hvilke verdier som finnes. `.env` ligger i `.gitignore`.
+`.env` ligger med vilje i Git, så appen kan startes rett etter `git clone`. Den har bare standardverdier for lokal kjøring og sensur, ingen ekte hemmeligheter. Skal appen kjøres på en ekte server, må passordene i `.env` byttes, og filen bør da tas ut av Git (se [Kjente begrensninger](#kjente-begrensninger)). Endrer du `ADMIN_PASSWORD` etter at admin-brukeren er laget, gjelder det nye passordet først etter `docker compose down -v`, fordi admin-brukeren bare lages når den ikke finnes.
 
 ### Innlogging, brukere og roller
 
@@ -83,7 +127,7 @@ Appen bruker ASP.NET Core Identity. Brukere og roller lagres i MariaDB (tabellen
 - Når admin endrer rollen til noen, gjelder det etter maks ett minutt uten ny innlogging (`SecurityStampValidatorOptions` i `Program.cs`).
 - **Admin-siden** (`/UserAdmin`) har tre deler: brukerne med nedtrekksliste for rolle og sletting (med bekreftelse), alle ressursene og alle behovene med Endre og Slett. Admin kan ikke fjerne sin egen admin-rolle eller slette seg selv.
 - **Innstillinger** (`/Settings`, eller klikk på navnet i menyen): endre navn, e-post (som også er brukernavnet) og telefon, bytte passord, se rollen sin og antall ressurser og behov, laste ned alle dataene sine som JSON (innsynsrett), og slette kontoen etter å ha skrevet passordet. Id-en hentes alltid fra innloggingen, aldri fra skjemaet, så ingen kan endre en annen bruker.
-- En admin-bruker lages ved oppstart med e-post og passord fra `.env`. Passordet må ha minst 8 tegn, stor og liten bokstav, et tall og et spesialtegn. Er det for svakt, starter appen uten admin-bruker og skriver en feilmelding i loggen.
+- En admin-bruker lages ved første oppstart med e-post og passord fra `.env`. Passordet må ha minst 8 tegn, stor og liten bokstav, et tall og et spesialtegn. Er det for svakt, starter appen uten admin-bruker og skriver en feilmelding i loggen.
 
 | Side | Krever |
 |---|---|
@@ -236,7 +280,7 @@ Controllerne kjenner bare grensesnittene (`IResourceRepository`, `INeedRepositor
 `Heimevernet.Web.UnitTests` har tester for controllerne, Dapper-repositoriene, seederne, Identity-stores, tilgangsregelen for ressurser (`ResourcePermissionsTests`, `ResourceEditDeleteTests`), reglene for skjemafeltene (`InputValidationTests`), Content-Security-Policy (`ContentSecurityPolicyTests`) og rate limiting på innlogging (`RateLimitingTests`). Databasetestene kjører den samme SQL-en mot en midlertidig SQLite-database i minnet (`SqliteTestDatabase.cs`), så det trengs ingen MariaDB-server. GitHub Actions kjører testene og bygger Docker-imaget ved hver push og pull request til `main`.
 
 ```bash
-dotnet test --project .\Heimevernet.Web.UnitTests\Heimevernet.Web.UnitTests.csproj
+dotnet test --project ./Heimevernet.Web.UnitTests/Heimevernet.Web.UnitTests.csproj
 ```
 
 ### System- og sikkerhetstest
@@ -247,6 +291,8 @@ dotnet test --project .\Heimevernet.Web.UnitTests\Heimevernet.Web.UnitTests.cspr
 docker compose up --build -d
 pwsh -File tests/system/system-og-sikkerhetstest.ps1
 ```
+
+Skriptet trenger PowerShell 7 (`pwsh`). Det følger med på nyere Windows, og på Mac og Linux kan det installeres (f.eks. `brew install --cask powershell` på Mac). Selve appen trenger det ikke.
 
 Testscenarioer:
 
@@ -291,7 +337,7 @@ Malen ligger i [`docs/brukervennlighetstest.md`](docs/brukervennlighetstest.md):
 
 ### Testresultater
 
-Enhetstestene og system- og sikkerhetstesten er kjørt 14. november 2026 mot appen i Docker i `Production`-modus (`docker compose up --build -d`). De manuelle testene er fra 5. november.
+Enhetstestene og system- og sikkerhetstesten er sist kjørt 30. november 2026, mot en helt ny kopi av repoet med tom database og `.env` slik den ligger i Git, i `Production`-modus (`docker compose up --build -d`). De manuelle testene er fra 5. november.
 
 | Test | Antall | Bestått |
 |---|---|---|
@@ -333,14 +379,15 @@ Tiltakene under er testet automatisk i `tests/system/system-og-sikkerhetstest.ps
 | Åpen databaseport | MariaDB-porten er bundet til `127.0.0.1:3307`, så bare maskinen selv når databasen | `docker-compose.yml` |
 | Farlige filer som «bilder» | Opplastede bilder sjekkes på serveren ut fra de første bytene i filen (JPEG, PNG, WebP), ikke filnavnet eller typen nettleseren oppgir. Maks 5 MB, og forespørsler over grensen avvises før de leses inn (`RequestSizeLimit`). Bildet serveres med typen serveren fant og `nosniff` | `Models/ImageUpload.cs`, `Controllers/ResourceHandlerController.cs` |
 | Ugyldige data | Felles regler i `Models/InputRules.cs`: telefon (8–15 siffer), e-post, navn og poststed uten tall, navn maks 50 tegn, 4-sifret postnummer, antall 1–100 000, frist ikke i fortiden for nye behov. Brukes med `[RegularExpression]`, `[StringLength]` og `[Range]`, og sjekkes både i nettleseren og på serveren (`ModelState.IsValid`) | `Models/InputRules.cs`, `Models/ViewModels/` |
-| Hemmeligheter i Git | Admin-passordet og root-passordet til databasen ligger i `.env`, som er i `.gitignore` | `.env.example`, `.gitignore` |
+| Hemmeligheter i koden | Admin-passordet og root-passordet til databasen står ikke i koden, men i `.env`. Filen ligger med vilje i Git med standardverdier, så sensor kan starte appen uten oppsett (se [Kjente begrensninger](#kjente-begrensninger)) | `.env`, `docker-compose.yml` |
 | Container blir tatt over | Web-containeren kjører som en vanlig bruker, ikke root (`USER $APP_UID`). Runtime-imaget har ikke SDK-en | `Heimevernet.Web/Dockerfile` |
 | Feilmeldinger som avslører kode | `Production` er standard i Docker, og da vises en generell feilside (`UseExceptionHandler`), ikke stack trace. `Development` må slås på bevisst i `.env` | `Program.cs`, `docker-compose.yml` |
 
 ### Kjente begrensninger
 
 - Appen selv har ikke sertifikat. For HTTPS må den ligge bak en tunnel eller proxy (f.eks. Cloudflare Tunnel eller nginx) som kjører på samme maskin. Brukes den direkte over http (f.eks. `http://10.0.0.81:8081`), går passord og cookie ukryptert.
-- Appen logger inn i databasen som `root`, og standardpassordet `heimevernet-dev` står i `docker-compose.yml`. Bruk alltid et sterkt `MARIADB_ROOT_PASSWORD` i `.env`. Bedre: en egen databasebruker med bare de rettighetene appen trenger.
+- `.env` med admin-passordet og root-passordet til databasen ligger i Git, så alle som ser repoet kjenner standardpassordene. Det er gjort med vilje for at appen skal være enkel å starte for sensur. På en ekte server må passordene byttes til sterke verdier, og `.env` bør legges i `.gitignore` igjen.
+- Appen logger inn i databasen som `root`. Bedre: en egen databasebruker med bare de rettighetene appen trenger.
 - Content-Security-Policy tillater fortsatt inline-stiler (`style="..."`) fordi viewene bruker dem til kategorifargene. Scripts er derimot låst med nonce.
 - Telleren for rate limiting ligger i minnet. Den nullstilles ved omstart, og kjøres flere kopier av appen, teller hver for seg.
 - Skriften lastes fra Google Fonts og kartflisene fra openstreetmap.org, så besøkendes IP-adresse sendes dit.

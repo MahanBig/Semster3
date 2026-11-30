@@ -29,7 +29,7 @@ public static class IdentitySeeder
             }
         }
 
-        // Passordet skal aldri ligge i koden eller i Git. Det kommer fra konfigurasjon
+        // Passordet skal aldri ligge i koden. Det kommer fra konfigurasjon
         // (ADMIN_PASSWORD i .env-filen som docker-compose.yml leser). Mangler det, hopper vi bare over admin-brukeren.
         if (string.IsNullOrWhiteSpace(adminEmail) || string.IsNullOrWhiteSpace(adminPassword))
         {

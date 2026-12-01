@@ -4,7 +4,15 @@
 
 KriseKlar er en ASP.NET Core MVC-applikasjon som kjører i Docker. Hele appen krever innlogging. Brukere logger inn og ser beredskapsressurser og behov fra databasen. Innloggede brukere kan legge til ressurser og endre eller slette sine egne. Admin kan endre og slette alle ressurser og styre hvem som har hvilke roller.
 
-**Gruppe:** 8 · **Emne:** IS-202 · **Medlemmer:** Darin, Marius, Lars, Mahan, Yasin
+**Gruppe:** 8 · **Emne:** IS-202
+
+| Fullt navn | GitHub-brukernavn |
+|---|---|
+| Mahan Baghdadi | [MahanBig](https://github.com/MahanBig) |
+| Darin Malkari Kurdnor | [Pablo101505](https://github.com/Pablo101505) |
+| Lars Palucha | [Larserino1](https://github.com/Larserino1) |
+| Marius Skomedal | [mariusskom](https://github.com/mariusskom) |
+| Yasin Tumenci | [YasinSkole](https://github.com/YasinSkole) |
 
 ---
 
@@ -313,9 +321,14 @@ Testscenarioer:
 
 ### Brukervennlighetstest
 
-Malen ligger i [`docs/brukervennlighetstest.md`](docs/brukervennlighetstest.md): sju oppgaver testpersonene skal løse (finne ressurs, registrere seg, legge til / endre / slette ressurs), en tabell for resultater og tid, SUS-spørreskjemaet og en tabell for funn og tiltak.
+Planen og resultatskjemaet ligger i [`docs/brukervennlighetstest.md`](docs/brukervennlighetstest.md).
 
-> **TODO (gruppen):** Gjennomfør testen med 3–5 personer, fyll inn malen og skriv en kort oppsummering her: gjennomsnittlig SUS-poeng, hva som var vanskelig og hva dere endret.
+- **Mål:** Finne ut om personer uten opplæring klarer de viktigste oppgavene, hvor lang tid de bruker, og hva som er vanskelig.
+- **Metode:** 3–5 testpersoner som ikke har laget appen, på PC og mobil. Én leder testen og leser opp oppgavene, én tar tiden og skriver notater. Testpersonen tenker høyt og får ikke hjelp.
+- **Oppgaver:** Åtte oppgaver som dekker hele appen: registrere seg, finne en ressurs på kartet, lese detaljene, legge inn en ressurs med punkt på kartet, endre den, melde inn et behov, slette ressursen og logge ut.
+- **Måling:** Om oppgaven ble løst uten hjelp (✅ / ⚠️ / ❌), tid per oppgave, og SUS-poeng (System Usability Scale, 0–100, der over 68 er over gjennomsnittet) fra spørreskjemaet etterpå.
+
+**Resultat:** [fylles inn av gruppen: antall testpersoner, gjennomsnittlig SUS-poeng, hvilke oppgaver som gikk greit, hva som var vanskelig og hva vi endret.]
 
 ### Manuelle tester
 
@@ -345,7 +358,7 @@ Enhetstestene og system- og sikkerhetstesten er sist kjørt 30. november 2026, m
 | Systemtest (`tests/system/system-og-sikkerhetstest.ps1`) | 52 | 52 ✅ |
 | Sikkerhetstest (samme skript) | 35 | 35 ✅ |
 | Manuelle tester (tabellen over) | 13 | 13 ✅ |
-| Brukervennlighetstest | *TODO* | *TODO* |
+| Brukervennlighetstest ([`docs/brukervennlighetstest.md`](docs/brukervennlighetstest.md)) | [fylles inn] | [fylles inn] |
 
 Hele listen med hver enkelt sjekk står i [`tests/system/resultat.md`](tests/system/resultat.md).
 

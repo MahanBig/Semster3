@@ -4,7 +4,15 @@
 
 KriseKlar er en ASP.NET Core MVC-applikasjon som kjører i Docker. Hele appen krever innlogging. Brukere logger inn og ser beredskapsressurser og behov fra databasen. Innloggede brukere kan legge til ressurser og endre eller slette sine egne. Admin kan endre og slette alle ressurser og styre hvem som har hvilke roller.
 
-**Gruppe:** 8 · **Emne:** IS-202 · **Medlemmer:** Darin, Marius, Lars, Mahan, Yasin
+**Gruppe:** 8 · **Emne:** IS-202
+
+| Fullt navn | GitHub-brukernavn |
+|---|---|
+| Mahan Baghdadi | [MahanBig](https://github.com/MahanBig) |
+| Darin Malkari Kurdnor | [Pablo101505](https://github.com/Pablo101505) |
+| Lars Palucha | [Larserino1](https://github.com/Larserino1) |
+| Marius Skomedal | [mariusskom](https://github.com/mariusskom) |
+| Yasin Tumenci | [YasinSkole](https://github.com/YasinSkole) |
 
 ---
 
@@ -313,9 +321,12 @@ Testscenarioer:
 
 ### Brukervennlighetstest
 
-Malen ligger i [`docs/brukervennlighetstest.md`](docs/brukervennlighetstest.md): sju oppgaver testpersonene skal løse (finne ressurs, registrere seg, legge til / endre / slette ressurs), en tabell for resultater og tid, SUS-spørreskjemaet og en tabell for funn og tiltak.
+Planen og resultatskjemaet ligger i [`docs/brukervennlighetstest.md`](docs/brukervennlighetstest.md).
 
-> **TODO (gruppen):** Gjennomfør testen med 3–5 personer, fyll inn malen og skriv en kort oppsummering her: gjennomsnittlig SUS-poeng, hva som var vanskelig og hva dere endret.
+- **Mål:** Finne ut om personer uten opplæring klarer de viktigste oppgavene, hvor lang tid de bruker, og hva som er vanskelig.
+- **Metode:** 3–5 testpersoner som ikke har laget appen, på PC og mobil. Én leder testen og leser opp oppgavene, én tar tiden og skriver notater. Testpersonen tenker høyt og får ikke hjelp.
+- **Oppgaver:** Åtte oppgaver som dekker hele appen: registrere seg, finne en ressurs på kartet, lese detaljene, legge inn en ressurs med punkt på kartet, endre den, melde inn et behov, slette ressursen og logge ut.
+- **Måling:** Om oppgaven ble løst uten hjelp (✅ / ⚠️ / ❌), tid per oppgave, og SUS-poeng (System Usability Scale, 0–100, der over 68 er over gjennomsnittet) fra spørreskjemaet etterpå.
 
 ### Manuelle tester
 
@@ -345,7 +356,6 @@ Enhetstestene og system- og sikkerhetstesten er sist kjørt 30. november 2026, m
 | Systemtest (`tests/system/system-og-sikkerhetstest.ps1`) | 52 | 52 ✅ |
 | Sikkerhetstest (samme skript) | 35 | 35 ✅ |
 | Manuelle tester (tabellen over) | 13 | 13 ✅ |
-| Brukervennlighetstest | *TODO* | *TODO* |
 
 Hele listen med hver enkelt sjekk står i [`tests/system/resultat.md`](tests/system/resultat.md).
 
@@ -417,7 +427,6 @@ Tiltakene under er testet automatisk i `tests/system/system-og-sikkerhetstest.ps
 |---|---|---|
 | Claude (claude.ai og Claude Code-appen, med tilgang til prosjektmappen) | Mahan | Forklaring av prosjektet, Identity og roller, overgang fra EF til Dapper, Docker Compose, feilsøking, frontend fra designet, krav 3, sikkerhetstester, gjennomgang av koden, sikkerhetstiltak og klargjøring for publisering |
 | Claude Design | Mahan | Designet «Beredskapskart» (farger, skrift, sideoppsett) |
-| *TODO: andre verktøy (ChatGPT, Copilot …)* | *TODO* | *TODO* |
 
 ### Bruk i hver fase
 
@@ -426,7 +435,7 @@ Tiltakene under er testet automatisk i `tests/system/system-og-sikkerhetstest.ps
 | Idé og planlegging | Gikk gjennom kravene i oppgaven og laget en liste over hva som manglet (krav 3, 8, 9 og 12) | Valgte hva vi skulle prioritere |
 | Design | Claude Design laget designet «Beredskapskart». Claude gjorde det om til Razor-sider og CSS | Valgte design og sjekket det på PC og mobil |
 | Koding | Skrev overgangen fra Entity Framework til Dapper (repositoriene, Identity-stores og `Schema.sql`), Docker Compose-oppsettet, lagring av kartposisjoner, og legge til / endre / slette ressurser med eierskap. Senere: .NET 10 LTS med roll-forward, kart og admin-side som virker på alle skjermstørrelser, felles inputregler (`InputRules.cs`), Content-Security-Policy med nonce, rate limiting og oppsett for publisering bak en tunnel | Kjørte koden, gikk gjennom den og forklarte den med egne ord før den ble lagt inn |
-| Testing | Skrev enhetstester og system- og sikkerhetstesten, og malen for brukervennlighetstesten | Kjørte testene og gjennomførte brukervennlighetstesten |
+| Testing | Skrev enhetstester og system- og sikkerhetstesten, og malen for brukervennlighetstesten | Kjørte testene og sjekket resultatene |
 | Feilsøking | Fant årsaken til feil, f.eks. at containeren krasjet med kode 139 (for svakt admin-passord), at Visual Studio og terminalen brukte hver sin database (ulikt prosjektnavn i Compose) og at kartet ble smalt (Leaflet måtte få beskjed om ny størrelse). Senere: at `Permissions-Policy: geolocation=()` blokkerte «Bruk min posisjon» for vår egen side, og at kartet ikke fylte skjermen (`calc(100vh - 48px)`) | Beskrev problemet og testet løsningen |
 | Dokumentasjon | Hjalp med struktur og innhold i README | Skrev om og fylte inn det som gjelder gruppen |
 
@@ -446,4 +455,3 @@ Tiltakene under er testet automatisk i `tests/system/system-og-sikkerhetstest.ps
 - Hva fungerte dårlig eller måtte rettes: Når et problem oppsto så var vi litt kjappe til å bare få hjelp av Claude. Testene som KI skrev fant også feil i testene selv (f.eks. at Razor gjør «å» om til `&#xE5;`), så resultatet måtte alltid sjekkes
 - Hvordan vi kontrollerte at KI-generert kode var riktig: Vi kjørte enhetstestene og system- og sikkerhetstesten, testet manuelt i nettleseren og gikk gjennom koden
 - Hva vi ville gjort annerledes: Vi ble generelt ganske fornøyd med vår prossess med oppgaven
-- *TODO (gruppen): Hva lærte vi selv, og hva ville vi ikke klart uten KI?*

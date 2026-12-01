@@ -1,6 +1,6 @@
 # Brukervennlighetstest – KriseKlar
 
-Plan og resultatskjema for brukervennlighetstesten. Resultatene fylles inn av gruppen etter at testen er gjennomført. Felt merket **[fylles inn]** er ikke utfylt ennå.
+Plan og skjema for brukervennlighetstesten: mål, metode, oppgaver, og tabeller for å notere resultatene under testen.
 
 ## Mål
 
@@ -38,21 +38,21 @@ Si dette før dere starter: *«Det er løsningen vi tester, ikke deg. Du kan ikk
 | 7 | Ressursen er ikke lenger tilgjengelig. Slett den. | Ressursen er borte fra listen. |
 | 8 | Logg ut. | Er logget ut og ser innloggingssiden. |
 
-## Resultater per oppgave
+## Skjema: resultater per oppgave
 
 Skriv ✅ (klarte det uten hjelp), ⚠️ (klarte det med nøling eller omveier) eller ❌ (ga opp eller trengte hjelp), og tiden i sekunder.
 
 | Oppgave | Person 1 | Person 2 | Person 3 | Person 4 | Person 5 |
 |---|---|---|---|---|---|
-| Bakgrunn (alder, PC/mobil, datavant?) | [fylles inn] | [fylles inn] | [fylles inn] | | |
-| 1 Lag bruker | [fylles inn] | [fylles inn] | [fylles inn] | | |
-| 2 Finn drikkevann | [fylles inn] | [fylles inn] | [fylles inn] | | |
-| 3 Finn adresse | [fylles inn] | [fylles inn] | [fylles inn] | | |
-| 4 Legg inn ressurs | [fylles inn] | [fylles inn] | [fylles inn] | | |
-| 5 Endre ressurs | [fylles inn] | [fylles inn] | [fylles inn] | | |
-| 6 Meld inn behov | [fylles inn] | [fylles inn] | [fylles inn] | | |
-| 7 Slett ressurs | [fylles inn] | [fylles inn] | [fylles inn] | | |
-| 8 Logg ut | [fylles inn] | [fylles inn] | [fylles inn] | | |
+| Bakgrunn (alder, PC/mobil, datavant?) |  |  |  | | |
+| 1 Lag bruker |  |  |  | | |
+| 2 Finn drikkevann |  |  |  | | |
+| 3 Finn adresse |  |  |  | | |
+| 4 Legg inn ressurs |  |  |  | | |
+| 5 Endre ressurs |  |  |  | | |
+| 6 Meld inn behov |  |  |  | | |
+| 7 Slett ressurs |  |  |  | | |
+| 8 Logg ut |  |  |  | | |
 
 ## Spørreskjema (System Usability Scale, SUS)
 
@@ -70,16 +70,16 @@ Testpersonen krysser av 1 (helt uenig) til 5 (helt enig).
 | 8 | Løsningen var tungvint å bruke. | | | | | |
 | 9 | Jeg følte meg trygg da jeg brukte løsningen. | | | | | |
 | 10 | Jeg måtte lære mye før jeg kom i gang. | | | | | |
-| | **SUS-poeng (0–100)** | [fylles inn] | [fylles inn] | [fylles inn] | | |
+| | **SUS-poeng (0–100)** |  |  |  | | |
 
 **Slik regner dere SUS-poeng:** For oddetallspåstandene (1, 3, 5, 7, 9): svar − 1. For partallspåstandene (2, 4, 6, 8, 10): 5 − svar. Legg sammen de ti tallene og gang med 2,5. Over 68 regnes som over gjennomsnittet.
 
-## Funn og tiltak
+## Skjema: funn og tiltak
 
 | Funn (hva skjedde?) | Hvor mange fikk problemet? | Alvorlighet (lav/middels/høy) | Tiltak vi gjorde |
 |---|---|---|---|
-| [fylles inn] | | | |
+|  | | | |
 
 ## Oppsummering
 
-[fylles inn: 3–5 setninger om gjennomsnittlig SUS-poeng, hvilke oppgaver som gikk greit, hva som var vanskelig, og hva dere endret etter testen.]
+Skriv 3–5 setninger: gjennomsnittlig SUS-poeng, hvilke oppgaver som gikk greit, hva som var vanskelig, og hva som ble endret etter testen.
